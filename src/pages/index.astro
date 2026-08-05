@@ -1,9 +1,4 @@
 ---
-import { Image } from 'astro:assets';
-import wordmark from '../assets/wordmark.svg';
-import terminalShot from '../assets/screens/workspace-terminal.png';
-import mobileShot from '../assets/screens/mobile-task.png';
-import sidekicksShot from '../assets/screens/sidekicks.png';
 
 const GITHUB_URL = 'https://github.com/wireframeslayout/azito';
 ---
@@ -26,7 +21,7 @@ const GITHUB_URL = 'https://github.com/wireframeslayout/azito';
     <header class="nav">
       <div class="nav-in">
         <a class="brand" href="/" aria-label="AZITO home">
-          <Image src={wordmark} alt="AZITO" height={18} />
+          <img src="/wordmark.svg" alt="AZITO" width="75" height="18" />
         </a>
         <nav class="menu" aria-label="Main">
           <a href="#model">How it works</a>
@@ -344,12 +339,16 @@ const GITHUB_URL = 'https://github.com/wireframeslayout/azito';
             </p>
           </div>
           <div class="fv fv-img">
-            <Image
-              src={mobileShot}
-              alt="Task detail on a phone, with commit, diff, and terminal tabs"
-              width={260}
-              densities={[1, 2]}
-            />
+            <img
+          src="/screens/mobile-task-520.webp"
+          srcset="/screens/mobile-task-260.webp 260w, /screens/mobile-task-520.webp 520w, /screens/mobile-task-780.webp 780w"
+          sizes="260px"
+          width="260"
+          height="563"
+          alt="Task detail on a phone, with commit, diff, and terminal tabs"
+          loading="lazy"
+          decoding="async"
+        />
           </div>
         </div>
         <div class="fmore">
@@ -394,12 +393,16 @@ const GITHUB_URL = 'https://github.com/wireframeslayout/azito';
           </div>
         </div>
         <figure class="shot shot-inner">
-          <Image
-            src={terminalShot}
-            alt="The AZITO workspace: projects and windows on the left, Claude Code working in a terminal tab in the center"
-            widths={[880, 1440, 2160]}
-            sizes="(max-width: 1160px) 100vw, 1008px"
-          />
+          <img
+          src="/screens/workspace-terminal-1440.webp"
+          srcset="/screens/workspace-terminal-880.webp 880w, /screens/workspace-terminal-1440.webp 1440w, /screens/workspace-terminal-2160.webp 2160w"
+          sizes="(max-width: 1160px) 100vw, 1008px"
+          width="2880"
+          height="1800"
+          alt="The AZITO workspace: projects and windows on the left, Claude Code working in a terminal tab in the center"
+          loading="lazy"
+          decoding="async"
+        />
           <figcaption>
             The real thing — the full terminal, one click below the operation
           </figcaption>
@@ -486,12 +489,16 @@ const GITHUB_URL = 'https://github.com/wireframeslayout/azito';
           </p>
         </div>
         <figure class="shot shot-inner">
-          <Image
-            src={sidekicksShot}
-            alt="The Sidekick list: built-in and custom Sidekicks grouped by phase tag"
-            widths={[880, 1440, 2160]}
-            sizes="(max-width: 1160px) 100vw, 1008px"
-          />
+          <img
+          src="/screens/sidekicks-1440.webp"
+          srcset="/screens/sidekicks-880.webp 880w, /screens/sidekicks-1440.webp 1440w, /screens/sidekicks-2160.webp 2160w"
+          sizes="(max-width: 1160px) 100vw, 1008px"
+          width="2880"
+          height="1800"
+          alt="The Sidekick list: built-in and custom Sidekicks grouped by phase tag"
+          loading="lazy"
+          decoding="async"
+        />
           <figcaption>
             The real thing — phase-tagged Sidekicks; swap built-ins to compose your team
           </figcaption>
@@ -637,7 +644,7 @@ const GITHUB_URL = 'https://github.com/wireframeslayout/azito';
 
     <footer>
       <div class="foot-in">
-        <Image src={wordmark} alt="AZITO" height={14} />
+        <img src="/wordmark.svg" alt="AZITO" width="59" height="14" />
         <div>AGPL-3.0 · © 2026 Junzo Matsunoo (wireframeslayout)</div>
         <div class="foot-links">
           <a href="/docs/">Docs</a>

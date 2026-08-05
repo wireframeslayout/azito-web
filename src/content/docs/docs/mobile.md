@@ -5,7 +5,7 @@ description: Installing as a PWA, push notifications, and mobile-optimized contr
 
 AZITO works as a PWA (Progressive Web App). Add it to your home screen and you can check on agents and issue instructions from anywhere, with a near-native feel.
 
-![Task detail on a phone, with commit, diff, and terminal tabs](../../../assets/screens/mobile-task.png)
+![Task detail on a phone, with commit, diff, and terminal tabs](/screens/mobile-task-520.webp)
 
 ## Setup
 

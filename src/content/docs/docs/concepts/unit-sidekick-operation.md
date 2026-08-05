@@ -40,7 +40,7 @@ AZITO's autonomous execution is assembled from three concepts that answer "who r
 
 A Sidekick is a skill package bundling prompts, rules, scripts, and reference material. Sidekicks with a **phase tag** (`planning` / `implementing` / `reviewing` / `testing` / `pushing`) can be assigned to that phase. Other tags (`issue`, `browser`, …) are free-form.
 
-![Sidekick list, with built-in and custom Sidekicks grouped by phase tag](../../../../assets/screens/sidekicks.png)
+![Sidekick list, with built-in and custom Sidekicks grouped by phase tag](/screens/sidekicks-1440.webp)
 
 ### Built-in Sidekicks (7)
 

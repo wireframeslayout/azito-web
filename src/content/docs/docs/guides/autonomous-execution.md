@@ -13,7 +13,7 @@ From the Unit view in the workspace, create a new Unit.
 2. **UnitType** — pick the built-in `devops` (planning → implementing → reviewing → testing → pushing)
 3. **Self-review limit** — the retry cap for reviewing. Default is 2
 
-![Unit list showing worker, model, and self-review counts](../../../../assets/screens/units.png)
+![Unit list showing worker, model, and self-review counts](/screens/units-1440.webp)
 
 ## 2. Adjust per-phase Sidekicks (optional)
 

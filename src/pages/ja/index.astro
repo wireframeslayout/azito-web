@@ -1,9 +1,4 @@
 ---
-import { Image } from 'astro:assets';
-import wordmark from '../../assets/wordmark.svg';
-import terminalShot from '../../assets/screens/workspace-terminal.png';
-import mobileShot from '../../assets/screens/mobile-task.png';
-import sidekicksShot from '../../assets/screens/sidekicks.png';
 
 const GITHUB_URL = 'https://github.com/wireframeslayout/azito';
 ---
@@ -26,7 +21,7 @@ const GITHUB_URL = 'https://github.com/wireframeslayout/azito';
     <header class="nav">
       <div class="nav-in">
         <a class="brand" href="/ja/" aria-label="AZITO ホーム">
-          <Image src={wordmark} alt="AZITO" height={18} />
+          <img src="/wordmark.svg" alt="AZITO" width="75" height="18" />
         </a>
         <nav class="menu" aria-label="メイン">
           <a href="#model">仕組み</a>
@@ -328,12 +323,16 @@ const GITHUB_URL = 'https://github.com/wireframeslayout/azito';
             </p>
           </div>
           <div class="fv fv-img">
-            <Image
-              src={mobileShot}
-              alt="スマートフォンでのタスク詳細画面。コミット・差分・ターミナルのタブが並ぶ"
-              width={260}
-              densities={[1, 2]}
-            />
+            <img
+          src="/screens/mobile-task-520.webp"
+          srcset="/screens/mobile-task-260.webp 260w, /screens/mobile-task-520.webp 520w, /screens/mobile-task-780.webp 780w"
+          sizes="260px"
+          width="260"
+          height="563"
+          alt="スマートフォンでのタスク詳細画面。コミット・差分・ターミナルのタブが並ぶ"
+          loading="lazy"
+          decoding="async"
+        />
           </div>
         </div>
         <div class="fmore">
@@ -377,12 +376,16 @@ const GITHUB_URL = 'https://github.com/wireframeslayout/azito';
           </div>
         </div>
         <figure class="shot shot-inner">
-          <Image
-            src={terminalShot}
-            alt="AZITO のワークスペース画面。左にプロジェクトとウィンドウ一覧、中央のターミナルタブで Claude Code が作業している"
-            widths={[880, 1440, 2160]}
-            sizes="(max-width: 1160px) 100vw, 1008px"
-          />
+          <img
+          src="/screens/workspace-terminal-1440.webp"
+          srcset="/screens/workspace-terminal-880.webp 880w, /screens/workspace-terminal-1440.webp 1440w, /screens/workspace-terminal-2160.webp 2160w"
+          sizes="(max-width: 1160px) 100vw, 1008px"
+          width="2880"
+          height="1800"
+          alt="AZITO のワークスペース画面。左にプロジェクトとウィンドウ一覧、中央のターミナルタブで Claude Code が作業している"
+          loading="lazy"
+          decoding="async"
+        />
           <figcaption>
             実際の画面 — フルターミナルは、オペレーションの1クリック下に
           </figcaption>
@@ -466,12 +469,16 @@ const GITHUB_URL = 'https://github.com/wireframeslayout/azito';
           </p>
         </div>
         <figure class="shot shot-inner">
-          <Image
-            src={sidekicksShot}
-            alt="Sidekick 一覧画面。フェーズタグごとにビルトインとカスタムの Sidekick が並ぶ"
-            widths={[880, 1440, 2160]}
-            sizes="(max-width: 1160px) 100vw, 1008px"
-          />
+          <img
+          src="/screens/sidekicks-1440.webp"
+          srcset="/screens/sidekicks-880.webp 880w, /screens/sidekicks-1440.webp 1440w, /screens/sidekicks-2160.webp 2160w"
+          sizes="(max-width: 1160px) 100vw, 1008px"
+          width="2880"
+          height="1800"
+          alt="Sidekick 一覧画面。フェーズタグごとにビルトインとカスタムの Sidekick が並ぶ"
+          loading="lazy"
+          decoding="async"
+        />
           <figcaption>
             実際の画面 — フェーズタグ付きの Sidekick。ビルトインを差し替えてチームを組む
           </figcaption>
@@ -613,7 +620,7 @@ const GITHUB_URL = 'https://github.com/wireframeslayout/azito';
 
     <footer>
       <div class="foot-in">
-        <Image src={wordmark} alt="AZITO" height={14} />
+        <img src="/wordmark.svg" alt="AZITO" width="59" height="14" />
         <div>AGPL-3.0 · © 2026 Junzo Matsunoo (wireframeslayout)</div>
         <div class="foot-links">
           <a href="/ja/docs/">Docs</a>

@@ -3,7 +3,7 @@ title: Your first project
 description: The basic flow from creating a project to opening windows and running tasks.
 ---
 
-![Workspace with the task sidebar open](../../../assets/screens/tasks.png)
+![Workspace with the task sidebar open](/screens/tasks-1440.webp)
 
 ## Create a project
 

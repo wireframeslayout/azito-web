@@ -13,7 +13,7 @@ description: Unit を定義して、計画から Push までの自律ループ�
 2. **UnitType** — ビルトインの `devops`（planning → implementing → reviewing → testing → pushing）を選びます
 3. **セルフレビュー回数** — reviewing の再試行上限。既定は 2 です
 
-![Unit 一覧画面。ワーカー・モデル・セルフレビュー回数が並ぶ](../../../../../assets/screens/units.png)
+![Unit 一覧画面。ワーカー・モデル・セルフレビュー回数が並ぶ](/screens/units-1440.webp)
 
 ## 2. フェーズごとの Sidekick を調整する（任意）
 

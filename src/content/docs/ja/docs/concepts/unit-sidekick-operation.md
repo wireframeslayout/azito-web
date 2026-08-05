@@ -40,7 +40,7 @@ AZITO の自律実行は、「誰が・どのフェーズを・どう実行す�
 
 Sidekick は、プロンプト・ルール・スクリプト・参照資料をまとめたスキルパッケージです。**phase タグ**（`planning` / `implementing` / `reviewing` / `testing` / `pushing`）を持つ Sidekick はそのフェーズに割り当てられます。それ以外のタグ（`issue` / `browser` など）は自由形式です。
 
-![Sidekick 一覧画面。フェーズタグごとにビルトインとカスタムの Sidekick が並ぶ](../../../../../assets/screens/sidekicks.png)
+![Sidekick 一覧画面。フェーズタグごとにビルトインとカスタムの Sidekick が並ぶ](/screens/sidekicks-1440.webp)
 
 ### ビルトイン Sidekick（7種）
 
