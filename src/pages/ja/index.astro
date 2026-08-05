@@ -1,0 +1,1890 @@
+---
+import { Image } from 'astro:assets';
+import wordmark from '../../assets/wordmark.svg';
+import terminalShot from '../../assets/screens/workspace-terminal.png';
+import mobileShot from '../../assets/screens/mobile-task.png';
+import sidekicksShot from '../../assets/screens/sidekicks.png';
+
+const GITHUB_URL = 'https://github.com/wireframeslayout/azito';
+---
+
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>AZITO — コーディングエージェントのセルフホスト運用基盤</title>
+    <meta
+      name="description"
+      content="AZITO は、開発タスクを自分のサーバー上で動く永続的・隔離・追跡可能なエージェントオペレーションへ変える、セルフホスト型の運用ワークスペースです。"
+    />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  </head>
+  <body>
+    <div class="sig"></div>
+
+    <header class="nav">
+      <div class="nav-in">
+        <a class="brand" href="/ja/" aria-label="AZITO ホーム">
+          <Image src={wordmark} alt="AZITO" height={18} />
+        </a>
+        <nav class="menu" aria-label="メイン">
+          <a href="#model">仕組み</a>
+          <a href="#operations">オペレーション</a>
+          <a href="#architecture">アーキテクチャ</a>
+          <a href="/ja/docs/">Docs</a>
+        </nav>
+        <div class="nav-r">
+          <a class="chip" href="/" lang="en">English</a>
+          <a class="chip" href={GITHUB_URL}>GitHub</a>
+          <a class="btn btn-p btn-sm" href="/ja/docs/installation/">AZITO を導入</a>
+        </div>
+      </div>
+    </header>
+
+    <div class="frame">
+      <div class="hero">
+        <p class="label">SELF-HOSTED OPERATIONS FOR CODING AGENTS</p>
+        <h1>
+          コーディングエージェントは動き続ける。<br />あなたは、いつでも<span
+            class="kw">制御</span
+          >できる。
+        </h1>
+        <p class="sub">
+          AZITO は、開発タスクを自分のインフラ上で動く永続的なオペレーションへ変えます。タスクごとの
+          worktree、継続するエージェントセッション、計画から PR
+          までの履歴をひとつにまとめ、PC からもスマートフォンからも、Claude Code / Codex
+          を監視・レビュー・復旧・再指示できます。
+        </p>
+        <div class="hero-ctas">
+          <a class="btn btn-p" href="/ja/docs/installation/">AZITO を導入する</a>
+          <a class="btn btn-g" href="#model">オペレーションの仕組みを見る</a>
+        </div>
+        <p class="cmdline" aria-label="インストールコマンド">
+          <span class="p">$</span> curl --proto '=https' --tlsv1.2 -fsSL
+          https://github.com/wireframeslayout/azito/releases/latest/download/install.sh
+          | <span class="a">bash</span>
+        </p>
+        <p class="brandline">すべてのコーディングオペレーションに、ひとつのアジトを。</p>
+        <div class="hero-meta">
+          <span>AGPL-3.0</span><span>RUNS ON YOUR INFRASTRUCTURE</span><span
+            >MULTI-SERVER</span
+          ><span>CLAUDE CODE / CODEX</span><span>BROWSER / PWA</span>
+        </div>
+      </div>
+
+      <figure class="shot" aria-label="動作中の AZITO">
+        <video
+          src="/media/azito-workspace.webm"
+          poster="/media/azito-workspace-poster.png"
+          autoplay
+          muted
+          loop
+          playsinline
+          preload="metadata"
+          aria-label="AZITO ワークスペースの画面録画。ターミナルタブで Claude Code がオペレーションを進めている"
+        ></video>
+        <figcaption>
+          実際の画面の録画 — AZITO の中で Claude Code がオペレーションを進めている
+        </figcaption>
+      </figure>
+
+      <section class="sect">
+        <div class="pad">
+          <p class="label">THE NEW BOTTLENECK</p>
+          <h2>エージェントを走らせるのは簡単。<br />その仕事を運用するのは、難しい。</h2>
+          <p class="lede">
+            複数のエージェントがプロジェクトとサーバーをまたいで走り始めると、ターミナルはもう「仕事の台帳」になりません。何が動いていて、何が変わり、何が失敗し、次に自分が何をすべきか——それが見える必要があります。
+          </p>
+        </div>
+        <div class="probs">
+          <div class="prob">
+            <span class="no">01</span>
+            <h3>仕事がターミナルの中に消える</h3>
+            <p>
+              タスク、ブランチ、エージェントセッション、diff、次のアクションが、バラバラのタブとツールに散らばっていく。
+            </p>
+          </div>
+          <div class="prob">
+            <span class="no">02</span>
+            <h3>実行がクライアントに縛られる</h3>
+            <p>
+              ラップトップを閉じたり端末を替えたりするたびに、走っているタスクの文脈を組み立て直すべきではない。
+            </p>
+          </div>
+          <div class="prob">
+            <span class="no">03</span>
+            <h3>並列化が運用負債を生む</h3>
+            <p>
+              エージェントが増えるほど、ブランチ・レビュー・失敗・引き継ぎ残しも増える。運用のレイヤーがなければ、並列化は分断の別名になる。
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section class="sect" id="model">
+        <div class="pad">
+          <p class="label">THE AZITO MODEL</p>
+          <h2>すべてのタスクが、永続するオペレーションになる</h2>
+          <p class="lede">
+            AZITO は、タスク・worktree・ブランチ・エージェントセッション・実行フェーズ・ログ・diff・成果物をひとつにまとめて保ちます。端末を替えても、物語は分断されません。
+          </p>
+          <div class="flow" aria-label="タスク、隔離worktree、エージェントセッション、フェーズ、PR/MRの流れ">
+            <span class="fstep"><span class="p">Task</span></span><span class="farrow" aria-hidden="true"></span>
+            <span class="fstep"><span class="p">隔離 worktree</span></span><span class="farrow" aria-hidden="true"></span>
+            <span class="fstep"><span class="p">エージェントセッション</span></span><span class="farrow" aria-hidden="true"></span>
+            <span class="fstep"><span class="p">計画 → 実装 → レビュー → テスト</span></span><span class="farrow" aria-hidden="true"></span>
+            <span class="fstep"><span class="p">PR / MR</span></span>
+          </div>
+          <p class="unit-note">
+            タスクに対する実行構成の1回のランが <code>Operation</code> です。AZITO
+            では、実行構成——ワーカー・モデル・フェーズ構成——を
+            <code>Unit</code>、各フェーズの再利用可能なスキルを
+            <code>Sidekick</code> と呼びます。
+          </p>
+        </div>
+        <figure class="shot shot-inner dashwrap" aria-label="オペレーションダッシュボードのコンセプト">
+        <div class="dash" role="img" aria-label="オペレーションダッシュボード：左にステータス付きタスク一覧、右に1つのオペレーションのサーバー・エージェント・ブランチ・フェーズ・成果物">
+          <div class="dash-tasks">
+            <div class="dh">TASKS · meteor</div>
+            <div class="drow on">
+              <span class="dt">認証タイムアウトの修正</span>
+              <span class="dst st-run">実行中</span>
+            </div>
+            <div class="drow">
+              <span class="dt">請求APIのアップグレード</span>
+              <span class="dst st-rev">レビュー待ち</span>
+            </div>
+            <div class="drow">
+              <span class="dt">モバイルナビゲーションの追加</span>
+              <span class="dst st-blk">ブロック中</span>
+            </div>
+            <div class="drow">
+              <span class="dt">通知ワーカーのリファクタ</span>
+              <span class="dst st-ok">完了</span>
+            </div>
+          </div>
+          <div class="dash-ops">
+            <div class="dash-op active">
+              <div class="dh">OPERATION #214</div>
+              <div class="dmeta">
+                <span>server <b>dev-server01</b></span>
+                <span>agent <b>Claude Code</b></span>
+                <span>branch <b>azt/214-fix-auth</b></span>
+              </div>
+              <div class="dphases">
+              <div class="dph done"><span class="mk">✓</span>Planning<span class="tag">complete</span></div>
+              <div class="dph now"><span class="mk">▶</span>Implementing<span class="tag">running</span></div>
+              <div class="dph "><span class="mk">·</span>Reviewing<span class="tag">queued</span></div>
+              <div class="dph "><span class="mk">·</span>Testing<span class="tag">queued</span></div>
+              <div class="dph "><span class="mk">·</span>Pushing<span class="tag">queued</span></div>
+              </div>
+              <div class="dart"><span>8 files changed</span><span>3 tests passed</span><span>no PR yet</span></div>
+              <span class="dterm">ターミナルを開く ↗</span>
+            </div>
+            <div class="dash-op">
+              <div class="dh">OPERATION #209</div>
+              <div class="dmeta">
+                <span>server <b>dev-server01</b></span>
+                <span>agent <b>Claude Code</b></span>
+                <span>branch <b>azt/209-billing-api</b></span>
+              </div>
+              <div class="dphases">
+              <div class="dph done"><span class="mk">✓</span>Planning<span class="tag">complete</span></div>
+              <div class="dph done"><span class="mk">✓</span>Implementing<span class="tag">complete</span></div>
+              <div class="dph done"><span class="mk">✓</span>Reviewing<span class="tag">complete</span></div>
+              <div class="dph done"><span class="mk">✓</span>Testing<span class="tag">complete</span></div>
+              <div class="dph done"><span class="mk">✓</span>Pushing<span class="tag">complete</span></div>
+              </div>
+              <div class="dart"><span>14 files changed</span><span>12 tests passed</span><span>PR #338 open</span></div>
+              <span class="dterm">差分をレビュー ↗</span>
+            </div>
+            <div class="dash-op">
+              <div class="dh">OPERATION #217</div>
+              <div class="dmeta">
+                <span>server <b>build-machine</b></span>
+                <span>agent <b>Codex</b></span>
+                <span>branch <b>azt/217-mobile-nav</b></span>
+              </div>
+              <div class="dphases">
+              <div class="dph done"><span class="mk">✓</span>Planning<span class="tag">complete</span></div>
+              <div class="dph wait"><span class="mk">?</span>Implementing<span class="tag">要回答</span></div>
+              <div class="dph "><span class="mk">·</span>Reviewing<span class="tag">queued</span></div>
+              <div class="dph "><span class="mk">·</span>Testing<span class="tag">queued</span></div>
+              <div class="dph "><span class="mk">·</span>Pushing<span class="tag">queued</span></div>
+              </div>
+              <div class="dart"><span>2 files changed</span><span>質問が1件保留中</span></div>
+              <span class="dterm">質問に回答する ↗</span>
+            </div>
+            <div class="dash-op">
+              <div class="dh">OPERATION #212</div>
+              <div class="dmeta">
+                <span>server <b>dev-server01</b></span>
+                <span>agent <b>Claude Code</b></span>
+                <span>branch <b>azt/212-notif-worker</b></span>
+              </div>
+              <div class="dphases">
+              <div class="dph done"><span class="mk">✓</span>Planning<span class="tag">complete</span></div>
+              <div class="dph done"><span class="mk">✓</span>Implementing<span class="tag">complete</span></div>
+              <div class="dph done"><span class="mk">✓</span>Reviewing<span class="tag">complete</span></div>
+              <div class="dph done"><span class="mk">✓</span>Testing<span class="tag">complete</span></div>
+              <div class="dph done"><span class="mk">✓</span>Pushing<span class="tag">complete</span></div>
+              </div>
+              <div class="dart"><span>9 files changed</span><span>21 tests passed</span><span>PR #341 merged</span></div>
+              <span class="dterm">PR を見る ↗</span>
+            </div>
+          </div>
+        </div>
+        <figcaption>
+          1タスク＝1オペレーション — ステータス・フェーズ・成果物、そしてターミナルへの避難ハッチ
+        </figcaption>
+      </figure>
+      </section>
+
+      <section class="sect" id="operations">
+        <div class="pad pad-tight">
+          <p class="label">OPERATIONS</p>
+          <h2>起動するためではなく、運用するための道具</h2>
+          <p class="lede">
+            ブラウザはコントロールサーフェスであって、ランタイムではありません。エージェントは、コードのあるマシンの上で動きます。
+          </p>
+        </div>
+        <div class="frow">
+          <div class="fx">
+            <p class="fl">PERSISTENT EXECUTION</p>
+            <h3>ラップトップを閉じても、オペレーションは続く</h3>
+            <p>
+              エージェントはブラウザではなく、ローカル・リモートのサーバー上で動きます。タブを失っても、端末を替えても、どこから再接続しても——サーバー側のオペレーションとセッションは残っています。
+            </p>
+          </div>
+          <div class="fv">
+            <div class="vg srvmap">
+              <div class="srv">
+                <span class="st stg"></span><span class="t">dev-server01</span><span
+                  class="k">AGENT</span>
+              </div>
+              <div class="srv">
+                <span class="st stg"></span><span class="t">build-machine</span><span
+                  class="k">AGENT</span>
+              </div>
+              <div class="srv">
+                <span class="st stg"></span><span class="t">localhost</span><span
+                  class="k">LOCAL</span>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="frow">
+          <div class="fx">
+            <p class="fl">TASK-NATIVE ISOLATION</p>
+            <h3>1タスク、1ブランチ、1環境</h3>
+            <p>
+              タスクごとに管理された worktree が作られ、変更・プロセス・diff・成果の履歴が他のオペレーションから隔離されます。最後には
+              PR が待っています。
+            </p>
+          </div>
+          <div class="fv">
+            <svg class="vg branchsvg" viewBox="0 0 340 96" role="img" aria-label="main から分岐したタスクブランチ azt/214。コミットが進み、最後に PR が作られる">
+              <text x="14" y="20" class="bl">main</text>
+              <path class="ln" d="M14 32 H326" />
+              <path class="ah" d="M320 28 L327 32 L320 36" />
+              <circle class="cd" cx="48" cy="32" r="4" />
+              <circle class="cd" cx="82" cy="32" r="4" />
+              <circle class="cd" cx="116" cy="32" r="4" />
+              <circle class="cd" cx="288" cy="32" r="4" />
+              <path class="lb" d="M116 32 C138 32 134 68 160 68 H252" />
+              <circle class="cb" cx="192" cy="68" r="4" />
+              <circle class="cb" cx="226" cy="68" r="4" />
+              <text x="150" y="88" class="bb">azt/214</text>
+              <rect class="prb" x="256" y="57" width="70" height="22" rx="11" />
+              <text x="291" y="72" class="prt" text-anchor="middle">PR #341</text>
+            </svg>
+          </div>
+        </div>
+        <div class="frow">
+          <div class="fx">
+            <p class="fl">STATUS, NOT TABS</p>
+            <h3>タブではなく、ステータスで制御する</h3>
+            <p>
+              どのオペレーションが実行中で、どれがブロックされ、どれが失敗し、どれが入力待ちで、どれがレビュー可能か——ターミナルを1枚ずつ開かずに把握できます。
+            </p>
+          </div>
+          <div class="fv">
+            <div class="vg statlist">
+              <div class="strow"><span class="dst st-run">実行中</span><span>2 operations</span></div>
+              <div class="strow"><span class="dst st-wait">入力待ち</span><span>1 operation</span></div>
+              <div class="strow"><span class="dst st-rev">レビュー待ち</span><span>3 operations</span></div>
+              <div class="strow"><span class="dst st-blk">失敗</span><span>0 operations</span></div>
+            </div>
+          </div>
+        </div>
+        <div class="frow">
+          <div class="fx">
+            <p class="fl">CONTINUITY</p>
+            <h3>どの端末からでも、続きから</h3>
+            <p>
+              完了・失敗・要対応のタイミングでプッシュ通知が届きます。スマートフォンで結果を確認し、diff
+              を見て、次の指示を送る——文脈はオペレーションが持っています。
+            </p>
+          </div>
+          <div class="fv fv-img">
+            <Image
+              src={mobileShot}
+              alt="スマートフォンでのタスク詳細画面。コミット・差分・ターミナルのタブが並ぶ"
+              width={260}
+              densities={[1, 2]}
+            />
+          </div>
+        </div>
+        <div class="fmore">
+          <div class="fm">
+            <h4>レビューと復旧</h4>
+            <p>
+              diff・ログ・コミット・セッション履歴をタスクから直接開く。失われたペインの復旧やセッション再開も、文脈を保ったまま。
+            </p>
+          </div>
+          <div class="fm">
+            <h4>必要なときは、本物のターミナル</h4>
+            <p>
+              直接介入が必要なら、フル xterm.js
+              ターミナルを開いて、同じサーバー側セッションを自分の手で操作。
+            </p>
+          </div>
+          <div class="fm">
+            <h4>GitHub / GitLab 連携</h4>
+            <p>
+              Issue・PR/MR を検索し、Issue から直接タスクを作成。セルフホスト GitLab
+              対応。
+            </p>
+          </div>
+          <div class="fm">
+            <h4>ファイル操作</h4>
+            <p>
+              エクスプローラー、ハイライト付きプレビュー、画像・PDF、VS Code / Zed
+              連携。
+            </p>
+          </div>
+          <div class="fm">
+            <h4>トークン使用量トラッキング</h4>
+            <p>Claude / Codex の使用量をセッションログから集計しヘッダーに表示。</p>
+          </div>
+          <div class="fm">
+            <h4>Mux ランタイムの選択</h4>
+            <p>
+              セッション基盤はサーバーごとに選択・差し替え可能。AZITO
+              管理ランタイムは SHA256 検証付きで自動配置。
+            </p>
+          </div>
+        </div>
+        <figure class="shot shot-inner">
+          <Image
+            src={terminalShot}
+            alt="AZITO のワークスペース画面。左にプロジェクトとウィンドウ一覧、中央のターミナルタブで Claude Code が作業している"
+            widths={[880, 1440, 2160]}
+            sizes="(max-width: 1160px) 100vw, 1008px"
+          />
+          <figcaption>
+            実際の画面 — フルターミナルは、オペレーションの1クリック下に
+          </figcaption>
+        </figure>
+      </section>
+
+      <section class="sect" id="architecture">
+        <div class="pad">
+          <p class="label">ARCHITECTURE</p>
+          <h2>いま使っている道具の上に載る、コントロールプレーン</h2>
+          <p class="lede">
+            AZITO は、Git も、開発サーバーも、信頼している CLI
+            エージェントも置き換えません。それらをひとつの運用レイヤーにつなぎます。
+          </p>
+          <div class="archd" role="img" aria-label="アーキテクチャ：ブラウザ/PWAがAZITOを制御し、AZITOが複数のエージェントサーバー上のworktree・muxセッション・Claude/Codexを管理する">
+            <div class="anode">
+              <span class="t">Browser / PWA</span>
+              <span class="d">監視 · レビュー · 再指示 · 復旧</span>
+            </div>
+            <svg class="aconn" viewBox="0 0 20 30" aria-hidden="true">
+              <path d="M10 0 V21" />
+              <path d="M5 18 L10 25 L15 18" />
+            </svg>
+            <div class="anode anode-core">
+              <span class="t">AZITO</span>
+              <span class="d">Tasks · Operations · Status · History</span>
+            </div>
+            <svg class="afan" viewBox="0 0 320 40" preserveAspectRatio="none" aria-hidden="true">
+              <path d="M160 0 V16" />
+              <path d="M83 16 H237" />
+              <path d="M83 16 V40" />
+              <path d="M237 16 V40" />
+            </svg>
+            <div class="arow">
+              <div class="anode asrv">
+                <span class="t">Agent Server A</span>
+                <span class="d">worktrees · mux sessions<br />Claude / Codex</span>
+              </div>
+              <div class="anode asrv">
+                <span class="t">Agent Server B</span>
+                <span class="d">worktrees · mux sessions<br />Claude / Codex</span>
+              </div>
+            </div>
+          </div>
+          <ul class="checks">
+            <li>コードのある場所で動く</li>
+            <li>マシンに導入済みの資格情報をそのまま使う</li>
+            <li>ローカルとリモートのエージェントサーバーをプライベートネットワークでつなぐ</li>
+          </ul>
+          <div class="harnessnote">
+            <p class="fl">NATIVE AGENT INTEGRATION</p>
+            <p>
+              <strong>ターミナル文字列の推測ではなく、ワークフローへの組み込み。</strong>
+              azt-harness は AZITO を MCP ツールと Claude Code
+              スキルとして公開し、エージェントはマーカー文字列に頼らずタスクとオペレーションの状態を更新します。人間には、その下のターミナルへのフルアクセスが残ります。
+              <a class="tlink" href="/ja/docs/reference/azt-harness/">azt-harness のドキュメント →</a>
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section class="sect" id="repeatable">
+        <div class="pad">
+          <p class="label">REPEATABLE OPERATIONS</p>
+          <h2>プロンプトではなく、「出荷のしかた」をコード化する</h2>
+          <p class="lede">
+            Unit は、タスクの実行に使うワーカー・モデル・フェーズ構成を定義します。Sidekick
+            は、計画・実装・レビュー・テスト・Push
+            で行う再利用可能な作業を定義します。すべてのランは Operation
+            として記録されるので、実行プロセスを記憶から組み立て直すのではなく、検査し、リトライし、改善できます。
+          </p>
+          <div class="flow" aria-label="実行フェーズ：Planning、Implementing、Reviewing、Testing、Pushingの順に進む">
+            <span class="fstep"><span class="p">Planning</span></span><span class="farrow" aria-hidden="true"></span>
+            <span class="fstep"><span class="p">Implementing</span></span><span class="farrow" aria-hidden="true"></span>
+            <span class="fstep"><span class="p">Reviewing</span></span><span class="farrow" aria-hidden="true"></span>
+            <span class="fstep"><span class="p">Testing</span></span><span class="farrow" aria-hidden="true"></span>
+            <span class="fstep"><span class="p">Pushing</span><span class="s">→ PR / MR</span></span>
+          </div>
+          <p class="unit-note">
+            停滞検知とリトライが、すべてのフェーズを見張らなくても長時間のオペレーションを前に進めます。
+          </p>
+        </div>
+        <figure class="shot shot-inner">
+          <Image
+            src={sidekicksShot}
+            alt="Sidekick 一覧画面。フェーズタグごとにビルトインとカスタムの Sidekick が並ぶ"
+            widths={[880, 1440, 2160]}
+            sizes="(max-width: 1160px) 100vw, 1008px"
+          />
+          <figcaption>
+            実際の画面 — フェーズタグ付きの Sidekick。ビルトインを差し替えてチームを組む
+          </figcaption>
+        </figure>
+      </section>
+
+      <section class="sect" id="notide">
+        <div class="split">
+          <div class="sx">
+            <p class="label">NOT ANOTHER IDE</p>
+            <h2>AZITO が整理するのは、エージェントが実行する仕事のライフサイクル</h2>
+            <p class="lede lede-last">
+              エディタはファイルを整理する。ターミナルツールはプロセスを整理する。AZITO
+              はその間にあるオペレーションを整理します。いつものエディタ、いつもの CLI
+              エージェント、いつもの開発サーバーをそのまま使ってください。AZITO
+              は、その周りの仕事をつなぎ続けます。
+            </p>
+          </div>
+          <div class="sy">
+            <div class="whois">
+              <p class="fl">エージェントを「運用」する開発者のために</p>
+              <ul class="checks">
+                <li>複数プロジェクトで Claude Code / Codex を走らせている</li>
+                <li>ローカルやリモートのサーバーで開発作業を動かし続けている</li>
+                <li>worktree・永続セッション・GitHub / GitLab を使っている</li>
+                <li>仕事を放棄せずに、デスクを離れたい</li>
+                <li>コードと資格情報を、自分の管理下のインフラに置いておきたい</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="sect" id="selfhosted">
+        <div class="pad">
+          <p class="label">SELF-HOSTED</p>
+          <h2>あなたのインフラが、プロダクトの境界線</h2>
+          <p class="lede">
+            コード・エージェントの資格情報・worktree・実行セッションは、あなたが管理するマシンから出ません。AZITO
+            はセルフホストで、AGPL-3.0 で公開され、いま使っている Claude Code / Codex
+            の資格情報でそのまま動きます。
+          </p>
+          <div class="hero-meta proofs">
+            <span>AGPL-3.0</span><span>GITHUB / GITLAB</span><span
+              >LOCAL / AGENT SERVERS</span
+            ><span>SELECTABLE MUX RUNTIME</span><span>TAILSCALE / PRIVATE NETWORK</span
+            ><span>YOUR OWN CREDENTIALS</span>
+          </div>
+          <p class="docs-short">
+            ドキュメント: <a class="tlink" href="/ja/docs/">はじめに</a> ·
+            <a class="tlink" href="/ja/docs/concepts/unit-sidekick-operation/">コンセプト</a> ·
+            <a class="tlink" href="/ja/docs/installation/">インストール</a>
+          </p>
+        </div>
+      </section>
+
+      <section class="sect" id="faq">
+        <div class="pad pad-narrow">
+          <p class="label">FAQ</p>
+          <h2>よくある質問</h2>
+          <div class="faqs">
+            <details>
+              <summary>AZITO は IDE ですか？</summary>
+              <p>
+                いいえ。AZITO
+                はコーディングエージェントの運用ワークスペースです。ファイル閲覧やターミナルも使えますが、主な役割はタスク・セッション・worktree・実行状態・成果物を、サーバーをまたいで管理することです。
+              </p>
+            </details>
+            <details>
+              <summary>エージェントは実際にはどこで動きますか？</summary>
+              <p>
+                あなた自身のローカル・リモートのエージェントサーバー上です。プロジェクトのファイルと
+                CLI
+                の資格情報がある場所で動きます。ブラウザはコントロールサーフェスであって、ランタイムではありません。
+              </p>
+            </details>
+            <details>
+              <summary>ブラウザを閉じたら何が残りますか？</summary>
+              <p>
+                タスク・worktree・サーバー側セッション・オペレーションの状態は、ブラウザクライアントとは独立して継続します。
+              </p>
+            </details>
+            <details>
+              <summary>Task と Unit と Operation の違いは？</summary>
+              <p>
+                Task は「何を実現するか」。Unit は「どう実行するか」。Operation は「Unit
+                を Task に対して実行した1回のラン」です。
+              </p>
+            </details>
+            <details>
+              <summary>どのエージェントに対応していますか？</summary>
+              <p>
+                現在は Claude Code と Codex です。azt-harness は Claude Code
+                をネイティブに統合し、各フェーズをスキルとして実行します。
+              </p>
+            </details>
+            <details>
+              <summary>ターミナルマルチプレクサの置き換えですか？</summary>
+              <p>
+                いいえ。AZITO は選択可能な Mux ランタイム（システム標準 / AZITO
+                管理）の上で動き、永続的なターミナルセッションの上にブラウザの制御レイヤーを提供します。
+              </p>
+            </details>
+            <details>
+              <summary>ライセンスは何ですか？商用利用はできますか？</summary>
+              <p>
+                AGPL-3.0
+                です。利用は自由ですが、改変してネットワークサービスとして提供する場合は、そのソースコードの公開が必要です。コントリビューションには
+                CLA への同意が必要です。
+              </p>
+            </details>
+          </div>
+        </div>
+      </section>
+
+      <section class="sect cta" id="get-started">
+        <div class="pad cta-grid">
+          <div>
+            <h2>次のタスクを、オペレーションに。</h2>
+            <p class="sub-cta">
+              1台のサーバーに AZITO
+              を導入し、プロジェクトをつないで、仕事を走らせ続けましょう。
+            </p>
+            <p class="cmd">
+              $ curl --proto '=https' --tlsv1.2 -fsSL
+              https://github.com/wireframeslayout/azito/releases/latest/download/install.sh
+              | <span class="a">bash</span>
+            </p>
+            <p class="brandline">自分のアジトを、建てよう。</p>
+          </div>
+          <div class="hero-ctas">
+            <a class="btn btn-p" href="/ja/docs/installation/">AZITO を導入する</a>
+            <a class="btn btn-g" href="/ja/docs/concepts/unit-sidekick-operation/"
+              >コンセプトを読む</a>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <footer>
+      <div class="foot-in">
+        <Image src={wordmark} alt="AZITO" height={14} />
+        <div>AGPL-3.0 · © 2026 Junzo Matsunoo (wireframeslayout)</div>
+        <div class="foot-links">
+          <a href="/ja/docs/">Docs</a>
+          <a href={GITHUB_URL}>GitHub</a>
+        </div>
+      </div>
+    </footer>
+
+    <script is:inline>
+      (() => {
+        if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+        const io = new IntersectionObserver(
+          (entries) => {
+            for (const e of entries) {
+              if (e.isIntersecting) {
+                e.target.classList.add('in');
+                io.unobserve(e.target);
+              }
+            }
+          },
+          { threshold: 0.3 }
+        );
+        document
+          .querySelectorAll('.flow, .archd, .branchsvg, .dash, .statlist, .srvmap')
+          .forEach((el) => io.observe(el));
+      })();
+    </script>
+
+    <script is:inline>
+      (() => {
+        const dash = document.querySelector('.dash');
+        if (!dash) return;
+        const rows = [...dash.querySelectorAll('.drow')];
+        const ops = [...dash.querySelectorAll('.dash-op')];
+        if (rows.length !== ops.length) return;
+        let idx = 0;
+        let timer = null;
+        const select = (i) => {
+          idx = i;
+          rows.forEach((r, j) => r.classList.toggle('on', j === i));
+          ops.forEach((o, j) => o.classList.toggle('active', j === i));
+        };
+        const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+        const start = () => {
+          if (reduce || timer) return;
+          timer = setInterval(() => select((idx + 1) % rows.length), 3800);
+        };
+        const stop = () => {
+          if (timer) clearInterval(timer);
+          timer = null;
+        };
+        rows.forEach((r, i) =>
+          r.addEventListener('click', () => {
+            select(i);
+            stop();
+            start();
+          })
+        );
+        dash.addEventListener('pointerenter', stop);
+        dash.addEventListener('pointerleave', start);
+        new IntersectionObserver(
+          (es) => es.forEach((e) => (e.isIntersecting ? start() : stop())),
+          { threshold: 0.25 }
+        ).observe(dash);
+      })();
+    </script>
+  </body>
+</html>
+
+<style>
+  :root {
+    --bg: #0b0c0e;
+    --panel: #0e0f12;
+    --panel2: #121317;
+    --line: #1e2026;
+    --line2: #2a2c33;
+    --ink: #ecedef;
+    --dim: #9a9da6;
+    --faint: #5d6069;
+    --red: #ff4d6a;
+    --blue: #5b8cff;
+    --green: #6fd388;
+    --gold: #e8c558;
+    --grad: linear-gradient(90deg, #ff4d6a, #8a5cf6, #5b8cff);
+    --mono: 'IBM Plex Mono', 'SF Mono', ui-monospace, SFMono-Regular, Menlo, Consolas,
+      monospace;
+    --sans: 'Hiragino Sans', 'Hiragino Kaku Gothic ProN', 'Noto Sans JP', 'Yu Gothic',
+      system-ui, sans-serif;
+  }
+  * {
+    box-sizing: border-box;
+  }
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--sans);
+    font-size: 15.5px;
+    line-height: 1.9;
+    -webkit-font-smoothing: antialiased;
+  }
+  a {
+    color: inherit;
+    text-decoration: none;
+  }
+  a:focus-visible,
+  summary:focus-visible {
+    outline: 2px solid var(--blue);
+    outline-offset: 3px;
+  }
+  .sig {
+    height: 2px;
+    background: var(--grad);
+  }
+
+  .frame {
+    max-width: 1120px;
+    margin: 0 auto;
+    border-left: 1px solid var(--line);
+    border-right: 1px solid var(--line);
+  }
+  @media (max-width: 1160px) {
+    .frame {
+      border-left: 0;
+      border-right: 0;
+    }
+  }
+  .sect {
+    border-top: 1px solid var(--line);
+    position: relative;
+  }
+  .sect::before,
+  .sect::after {
+    color: var(--faint);
+    font: 400 13px/1 var(--mono);
+    position: absolute;
+    top: -7px;
+    background: var(--bg);
+    padding: 0 1px;
+  }
+  .sect::before {
+    content: '+';
+    left: -7px;
+  }
+  .sect::after {
+    content: '+';
+    right: -7px;
+  }
+  @media (max-width: 1160px) {
+    .sect::before,
+    .sect::after {
+      display: none;
+    }
+  }
+  .pad {
+    padding: 72px 56px;
+  }
+  .pad-tight {
+    padding-bottom: 0;
+  }
+  .pad-narrow {
+    max-width: 820px;
+  }
+  @media (max-width: 760px) {
+    .pad {
+      padding: 48px 22px;
+    }
+  }
+
+  .label {
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 0.2em;
+    color: var(--faint);
+    margin: 0 0 18px;
+  }
+  h2 {
+    font-size: clamp(22px, 2.8vw, 28px);
+    line-height: 1.55;
+    font-weight: 700;
+    margin: 0 0 14px;
+    letter-spacing: 0.005em;
+    text-wrap: balance;
+  }
+  .lede {
+    color: var(--dim);
+    max-width: 46em;
+    margin: 0 0 40px;
+    font-size: 14.5px;
+  }
+  .lede-last {
+    margin-bottom: 0;
+  }
+
+  header.nav {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background: color-mix(in srgb, var(--bg) 90%, transparent);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--line);
+  }
+  .nav-in {
+    max-width: 1120px;
+    margin: 0 auto;
+    padding: 0 56px;
+    height: 56px;
+    display: flex;
+    align-items: center;
+    gap: 26px;
+  }
+  .brand img {
+    display: block;
+    height: 18px;
+    width: auto;
+  }
+  nav.menu {
+    display: flex;
+    gap: 20px;
+    font-size: 13px;
+    color: var(--dim);
+  }
+  nav.menu a:hover {
+    color: var(--ink);
+  }
+  @media (max-width: 760px) {
+    .nav-in {
+      padding: 0 22px;
+      gap: 14px;
+    }
+    nav.menu {
+      display: none;
+    }
+  }
+  @media (max-width: 480px) {
+    .nav-r .chip:nth-of-type(2) {
+      display: none;
+    }
+  }
+  .nav-r {
+    margin-left: auto;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .chip {
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--dim);
+    border: 1px solid var(--line2);
+    border-radius: 4px;
+    padding: 3px 8px;
+  }
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    font-family: var(--mono);
+    font-size: 12.5px;
+    letter-spacing: 0.02em;
+    padding: 9px 18px;
+    border-radius: 5px;
+    border: 1px solid transparent;
+    transition:
+      filter 0.12s,
+      border-color 0.12s;
+  }
+  .btn-p {
+    background: var(--grad);
+    color: #0b0c0e;
+    font-weight: 700;
+  }
+  .btn-p:hover {
+    filter: brightness(1.12);
+  }
+  .btn-g {
+    border-color: var(--line2);
+    color: var(--ink);
+  }
+  .btn-g:hover {
+    border-color: var(--faint);
+  }
+  .btn-sm {
+    padding: 6px 12px;
+    font-size: 11.5px;
+  }
+
+  .hero {
+    padding: 88px 56px 56px;
+  }
+  @media (max-width: 760px) {
+    .hero {
+      padding: 56px 22px 40px;
+    }
+  }
+  .hero .label {
+    color: var(--dim);
+  }
+  h1 {
+    font-size: clamp(28px, 4.2vw, 46px);
+    line-height: 1.35;
+    font-weight: 800;
+    letter-spacing: -0.005em;
+    margin: 0 0 24px;
+    max-width: 24em;
+    text-wrap: balance;
+  }
+  h1 .kw {
+    position: relative;
+    white-space: nowrap;
+  }
+  h1 .kw::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0.04em;
+    height: 5px;
+    background: var(--grad);
+    opacity: 0.9;
+  }
+  .hero .sub {
+    color: var(--dim);
+    font-size: 15.5px;
+    max-width: 42em;
+    margin: 0 0 36px;
+  }
+  .hero-ctas {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+    align-items: center;
+  }
+  .cmdline {
+    font-family: var(--mono);
+    font-size: 12px;
+    color: var(--dim);
+    background: var(--panel);
+    border: 1px solid var(--line2);
+    border-radius: 6px;
+    padding: 11px 16px;
+    margin: 26px 0 0;
+    max-width: 720px;
+    overflow-x: auto;
+    white-space: nowrap;
+  }
+  .cmdline .p {
+    color: var(--faint);
+  }
+  .cmdline .a {
+    color: var(--blue);
+  }
+  .brandline {
+    font-family: var(--mono);
+    font-size: 12px;
+    letter-spacing: 0.08em;
+    margin: 18px 0 0;
+    background: var(--grad);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    width: fit-content;
+  }
+  .hero-meta {
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--faint);
+    margin-top: 20px;
+    letter-spacing: 0.06em;
+    display: flex;
+    gap: 18px;
+    flex-wrap: wrap;
+  }
+
+  .shot {
+    margin: 0 56px 72px;
+    border: 1px solid var(--line2);
+    border-radius: 8px;
+    overflow: hidden;
+    background: var(--panel);
+    box-shadow: 0 30px 80px -30px rgba(0, 0, 0, 0.8);
+  }
+  .shot :global(img) {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+  .shot video {
+    display: block;
+    width: 100%;
+    height: auto;
+    background: var(--panel2);
+  }
+  .shot figcaption {
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--faint);
+    padding: 10px 16px;
+    border-top: 1px solid var(--line);
+    letter-spacing: 0.04em;
+  }
+  .shot-inner {
+    margin-top: 48px;
+  }
+  @media (max-width: 760px) {
+    .shot {
+      margin: 0 0 48px;
+      border-left: 0;
+      border-right: 0;
+      border-radius: 0;
+    }
+  }
+  .dash {
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+    font-family: var(--mono);
+    font-size: 12px;
+    min-height: 300px;
+  }
+  @media (max-width: 860px) {
+    .dash {
+      grid-template-columns: 1fr;
+    }
+  }
+  .dash-tasks {
+    border-right: 1px solid var(--line);
+    padding: 18px 0;
+  }
+  @media (max-width: 860px) {
+    .dash-tasks {
+      border-right: 0;
+      border-bottom: 1px solid var(--line);
+    }
+  }
+  .dh {
+    font-size: 10px;
+    letter-spacing: 0.18em;
+    color: var(--faint);
+    padding: 0 20px 12px;
+  }
+  .drow {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 9px 20px;
+    color: var(--dim);
+  }
+  .drow.on {
+    background: var(--panel2);
+    box-shadow: inset 2px 0 0 var(--blue);
+    color: var(--ink);
+  }
+  .dt {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .dst {
+    font-size: 9px;
+    letter-spacing: 0.12em;
+    border: 1px solid var(--line2);
+    border-radius: 99px;
+    padding: 2px 9px;
+    flex-shrink: 0;
+  }
+  .st-run {
+    color: var(--blue);
+    border-color: color-mix(in srgb, var(--blue) 40%, var(--line2));
+  }
+  .st-rev {
+    color: var(--gold);
+    border-color: color-mix(in srgb, var(--gold) 40%, var(--line2));
+  }
+  .st-blk {
+    color: var(--red);
+    border-color: color-mix(in srgb, var(--red) 40%, var(--line2));
+  }
+  .st-ok {
+    color: var(--green);
+    border-color: color-mix(in srgb, var(--green) 40%, var(--line2));
+  }
+  .st-wait {
+    color: var(--ink);
+  }
+  .dash-op {
+    padding: 18px 20px;
+  }
+  .dmeta {
+    display: flex;
+    gap: 16px;
+    flex-wrap: wrap;
+    color: var(--faint);
+    font-size: 10.5px;
+    margin-bottom: 14px;
+  }
+  .dmeta b {
+    color: var(--dim);
+    font-weight: 400;
+  }
+  .dphases {
+    display: grid;
+    font-size: 11px;
+  }
+  .dph {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 6px 0;
+    border-bottom: 1px solid var(--line);
+    color: var(--dim);
+  }
+  .dph:last-child {
+    border-bottom: 0;
+  }
+  .dph .mk {
+    width: 14px;
+    text-align: center;
+    flex-shrink: 0;
+  }
+  .dph.done {
+    color: var(--faint);
+  }
+  .dph.done .mk {
+    color: var(--green);
+  }
+  .dph.now {
+    color: var(--ink);
+  }
+  .dph.now .mk {
+    color: var(--blue);
+  }
+  .dph .tag {
+    margin-left: auto;
+    font-size: 9px;
+    color: var(--faint);
+    letter-spacing: 0.1em;
+  }
+  .dart {
+    display: flex;
+    gap: 14px;
+    flex-wrap: wrap;
+    color: var(--faint);
+    font-size: 10.5px;
+    margin: 14px 0;
+    padding-top: 12px;
+    border-top: 1px dashed var(--line2);
+  }
+  .dterm {
+    font-size: 11px;
+    color: var(--blue);
+    border: 1px solid var(--line2);
+    border-radius: 5px;
+    padding: 5px 12px;
+    display: inline-block;
+  }
+
+  .probs {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+  }
+  @media (max-width: 760px) {
+    .probs {
+      grid-template-columns: 1fr;
+    }
+  }
+  .prob {
+    padding: 34px 32px;
+    border-right: 1px solid var(--line);
+  }
+  .prob:last-child {
+    border-right: 0;
+  }
+  @media (max-width: 760px) {
+    .prob {
+      border-right: 0;
+      border-bottom: 1px solid var(--line);
+    }
+    .prob:last-child {
+      border-bottom: 0;
+    }
+  }
+  .prob h3 {
+    font-size: 15.5px;
+    margin: 0 0 8px;
+    font-weight: 700;
+  }
+  .prob p {
+    font-size: 13px;
+    color: var(--dim);
+    margin: 0;
+  }
+  .prob .no {
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--faint);
+    display: block;
+    margin-bottom: 14px;
+  }
+
+  .frow {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    border-top: 1px solid var(--line);
+  }
+  #operations .frow:first-of-type {
+    margin-top: 48px;
+  }
+  @media (max-width: 860px) {
+    .frow {
+      grid-template-columns: 1fr;
+    }
+  }
+  .frow .fx {
+    padding: 44px 56px;
+  }
+  @media (max-width: 760px) {
+    .frow .fx {
+      padding: 32px 22px;
+    }
+  }
+  .frow .fv {
+    border-left: 1px solid var(--line);
+    padding: 44px 56px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--panel);
+  }
+  .fv-img :global(img) {
+    border: 1px solid var(--line2);
+    border-radius: 12px;
+    height: auto;
+  }
+  @media (max-width: 860px) {
+    .frow .fv {
+      border-left: 0;
+      border-top: 1px solid var(--line);
+      padding: 32px 22px;
+    }
+  }
+  .frow h3 {
+    font-size: 17px;
+    margin: 0 0 10px;
+    font-weight: 700;
+  }
+  .frow p {
+    font-size: 13.5px;
+    color: var(--dim);
+    margin: 0;
+    max-width: 34em;
+  }
+  .fl {
+    font-family: var(--mono);
+    font-size: 10.5px;
+    letter-spacing: 0.18em;
+    color: var(--faint);
+    margin: 0 0 14px;
+  }
+  .vg {
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--dim);
+    width: 100%;
+    max-width: 360px;
+  }
+  .branchsvg {
+    display: block;
+    height: auto;
+  }
+  .branchsvg .ln {
+    stroke: var(--line2);
+    stroke-width: 2;
+    fill: none;
+  }
+  .branchsvg .ah {
+    stroke: var(--line2);
+    stroke-width: 2;
+    fill: none;
+    stroke-linejoin: round;
+  }
+  .branchsvg .lb {
+    stroke: var(--blue);
+    stroke-width: 2;
+    fill: none;
+  }
+  .branchsvg .cd {
+    fill: var(--faint);
+  }
+  .branchsvg .cb {
+    fill: var(--blue);
+  }
+  .branchsvg .bl,
+  .branchsvg .bb,
+  .branchsvg .prt {
+    font-family: var(--mono);
+    font-size: 11px;
+  }
+  .branchsvg .bl {
+    fill: var(--faint);
+  }
+  .branchsvg .bb {
+    fill: var(--blue);
+  }
+  .branchsvg .prb {
+    fill: none;
+    stroke: var(--line2);
+  }
+  .branchsvg .prt {
+    fill: var(--green);
+    font-size: 10px;
+  }
+  .srvmap {
+    display: grid;
+    gap: 8px;
+  }
+  .srv {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    border: 1px solid var(--line2);
+    border-radius: 6px;
+    padding: 8px 12px;
+    background: var(--panel2);
+  }
+  .srv .t {
+    color: var(--ink);
+  }
+  .srv .k {
+    margin-left: auto;
+    font-size: 9.5px;
+    color: var(--faint);
+    letter-spacing: 0.1em;
+  }
+  .st {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+  .stg {
+    background: var(--green);
+  }
+  .statlist {
+    display: grid;
+    gap: 8px;
+  }
+  .strow {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    border: 1px solid var(--line2);
+    border-radius: 6px;
+    padding: 8px 12px;
+    background: var(--panel2);
+    color: var(--dim);
+    font-size: 11px;
+  }
+  .strow .dst {
+    min-width: 128px;
+    text-align: center;
+  }
+
+  .fmore {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    border-top: 1px solid var(--line);
+  }
+  @media (max-width: 860px) {
+    .fmore {
+      grid-template-columns: 1fr;
+    }
+  }
+  .fm {
+    padding: 22px 32px;
+    border-right: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+  }
+  .fm:nth-child(3n) {
+    border-right: 0;
+  }
+  .fm:nth-last-child(-n + 3) {
+    border-bottom: 0;
+  }
+  @media (max-width: 860px) {
+    .fm {
+      border-right: 0;
+    }
+    .fm:nth-last-child(-n + 3) {
+      border-bottom: 1px solid var(--line);
+    }
+    .fm:last-child {
+      border-bottom: 0;
+    }
+  }
+  .fm h4 {
+    font-size: 13.5px;
+    margin: 0 0 4px;
+    font-weight: 700;
+  }
+  .fm p {
+    font-size: 12px;
+    color: var(--dim);
+    margin: 0;
+  }
+
+  .flow {
+    font-family: var(--mono);
+    font-size: 12px;
+    display: flex;
+    align-items: center;
+    overflow-x: auto;
+    margin: 36px 0 10px;
+    padding-bottom: 6px;
+  }
+  .fstep {
+    border: 1px solid var(--line2);
+    border-radius: 6px;
+    padding: 10px 16px;
+    background: var(--panel);
+    white-space: nowrap;
+  }
+  .fstep .p {
+    color: var(--ink);
+  }
+  .fstep .s {
+    display: block;
+    font-size: 9.5px;
+    color: var(--faint);
+    letter-spacing: 0.08em;
+  }
+  .farrow {
+    position: relative;
+    width: 34px;
+    height: 2px;
+    background: var(--line2);
+    flex-shrink: 0;
+    margin: 0 6px;
+  }
+  .farrow::after {
+    content: '';
+    position: absolute;
+    right: 0;
+    top: 50%;
+    width: 6px;
+    height: 6px;
+    border-top: 2px solid var(--line2);
+    border-right: 2px solid var(--line2);
+    transform: translateY(-50%) rotate(45deg);
+  }
+  .unit-note {
+    font-size: 13.5px;
+    color: var(--dim);
+    max-width: 46em;
+    margin-top: 28px;
+  }
+  .unit-note code,
+  .checks code {
+    font-family: var(--mono);
+    font-size: 12px;
+    color: var(--ink);
+    background: var(--panel2);
+    border: 1px solid var(--line);
+    padding: 1px 6px;
+    border-radius: 4px;
+  }
+
+  .archd {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    max-width: 520px;
+    margin: 0 0 32px;
+    font-family: var(--mono);
+  }
+  .anode {
+    width: 100%;
+    border: 1px solid var(--line2);
+    border-radius: 8px;
+    background: var(--panel2);
+    padding: 13px 20px;
+    text-align: center;
+    display: grid;
+    gap: 3px;
+  }
+  .anode .t {
+    color: var(--ink);
+    font-size: 13px;
+    letter-spacing: 0.08em;
+  }
+  .anode .d {
+    color: var(--faint);
+    font-size: 10.5px;
+    letter-spacing: 0.04em;
+    line-height: 1.7;
+  }
+  .anode-core {
+    border: 1px solid transparent;
+    background-image: linear-gradient(var(--panel2), var(--panel2)), var(--grad);
+    background-origin: border-box;
+    background-clip: padding-box, border-box;
+  }
+  .aconn {
+    width: 20px;
+    height: 30px;
+    flex-shrink: 0;
+  }
+  .afan {
+    width: 100%;
+    height: 40px;
+    flex-shrink: 0;
+  }
+  .aconn path,
+  .afan path {
+    stroke: var(--line2);
+    stroke-width: 2;
+    fill: none;
+    stroke-linejoin: round;
+  }
+  .arow {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0 22px;
+    width: 100%;
+  }
+  @media (max-width: 560px) {
+    .afan {
+      display: none;
+    }
+    .arow {
+      grid-template-columns: 1fr;
+      gap: 10px;
+      margin-top: 10px;
+    }
+  }
+  ul.checks {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: grid;
+    gap: 10px;
+  }
+  ul.checks li {
+    padding-left: 22px;
+    position: relative;
+    font-size: 13.5px;
+    color: var(--dim);
+  }
+  ul.checks li::before {
+    content: '—';
+    position: absolute;
+    left: 0;
+    color: var(--faint);
+    font-family: var(--mono);
+  }
+  .harnessnote {
+    margin-top: 44px;
+    border: 1px solid var(--line);
+    border-left: 3px solid var(--blue);
+    border-radius: 6px;
+    background: var(--panel);
+    padding: 20px 24px;
+    max-width: 620px;
+  }
+  .harnessnote p {
+    margin: 0;
+    font-size: 13px;
+    color: var(--dim);
+  }
+  .harnessnote p strong {
+    color: var(--ink);
+  }
+  .harnessnote .fl {
+    margin-bottom: 8px;
+  }
+  .tlink {
+    color: var(--blue);
+    font-family: var(--mono);
+    font-size: 12px;
+    white-space: nowrap;
+  }
+  .tlink:hover {
+    text-decoration: underline;
+  }
+
+  .split {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+  @media (max-width: 860px) {
+    .split {
+      grid-template-columns: 1fr;
+    }
+  }
+  .split .sx {
+    padding: 56px;
+    border-right: 1px solid var(--line);
+  }
+  .split .sy {
+    padding: 56px;
+    background: var(--panel);
+    display: flex;
+    align-items: center;
+  }
+  @media (max-width: 860px) {
+    .split .sx {
+      border-right: 0;
+      border-bottom: 1px solid var(--line);
+    }
+    .split .sx,
+    .split .sy {
+      padding: 32px 22px;
+    }
+  }
+  .whois {
+    width: 100%;
+  }
+  .proofs {
+    margin-top: 0;
+  }
+  .docs-short {
+    margin: 26px 0 0;
+    font-size: 13.5px;
+    color: var(--dim);
+  }
+
+  .faqs {
+    margin-top: 32px;
+  }
+  details {
+    border-bottom: 1px solid var(--line);
+  }
+  details:first-of-type {
+    border-top: 1px solid var(--line);
+  }
+  summary {
+    cursor: pointer;
+    padding: 18px 4px;
+    font-size: 14px;
+    font-weight: 700;
+    list-style: none;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+  }
+  summary::-webkit-details-marker {
+    display: none;
+  }
+  summary::after {
+    content: '+';
+    font-family: var(--mono);
+    color: var(--faint);
+    font-size: 15px;
+    flex-shrink: 0;
+  }
+  details[open] summary::after {
+    content: '−';
+  }
+  details p {
+    padding: 0 4px 20px;
+    margin: 0;
+    font-size: 13.5px;
+    color: var(--dim);
+    max-width: 46em;
+  }
+
+  .cta-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 32px;
+    align-items: center;
+  }
+  @media (max-width: 860px) {
+    .cta-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+  .cta h2 {
+    margin-bottom: 8px;
+  }
+  .sub-cta {
+    color: var(--dim);
+    font-size: 14px;
+    margin: 0 0 16px;
+    max-width: 38em;
+  }
+  .cta .cmd {
+    font-family: var(--mono);
+    font-size: 12.5px;
+    color: var(--dim);
+    overflow-wrap: anywhere;
+    margin: 0;
+  }
+  .cta .cmd .a {
+    color: var(--blue);
+  }
+  .cta .brandline {
+    margin-top: 14px;
+  }
+
+  footer {
+    border-top: 1px solid var(--line);
+    font-size: 12px;
+    color: var(--faint);
+  }
+  .foot-in {
+    max-width: 1120px;
+    margin: 0 auto;
+    padding: 28px 56px;
+    display: flex;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+    font-family: var(--mono);
+    align-items: center;
+  }
+  @media (max-width: 760px) {
+    .foot-in {
+      padding: 24px 22px;
+    }
+  }
+  .foot-in :global(img) {
+    height: 14px;
+    width: auto;
+    opacity: 0.75;
+  }
+  .foot-links {
+    display: flex;
+    gap: 16px;
+  }
+  .foot-links a:hover {
+    color: var(--dim);
+  }
+
+  /* ===== スクロールイン アニメーション ===== */
+  @media (prefers-reduced-motion: no-preference) {
+    .flow .fstep,
+    .flow .farrow,
+    .archd > *,
+    .archd .arow .anode,
+    .dash .drow,
+    .dash .dmeta,
+    .dash .dph,
+    .dash .dart,
+    .dash .dterm,
+    .statlist .strow,
+    .srvmap .srv {
+      opacity: 0;
+      transform: translateY(10px);
+      transition:
+        opacity 0.55s ease,
+        transform 0.55s ease;
+    }
+    .flow.in .fstep,
+    .flow.in .farrow,
+    .archd.in > *,
+    .archd.in .arow .anode,
+    .dash.in .drow,
+    .dash.in .dmeta,
+    .dash.in .dph,
+    .dash.in .dart,
+    .dash.in .dterm,
+    .statlist.in .strow,
+    .srvmap.in .srv {
+      opacity: 1;
+      transform: none;
+    }
+    .flow > :nth-child(2) { transition-delay: 0.08s; }
+    .flow > :nth-child(3) { transition-delay: 0.16s; }
+    .flow > :nth-child(4) { transition-delay: 0.24s; }
+    .flow > :nth-child(5) { transition-delay: 0.32s; }
+    .flow > :nth-child(6) { transition-delay: 0.4s; }
+    .flow > :nth-child(7) { transition-delay: 0.48s; }
+    .flow > :nth-child(8) { transition-delay: 0.56s; }
+    .flow > :nth-child(9) { transition-delay: 0.64s; }
+    .archd > :nth-child(2) { transition-delay: 0.14s; }
+    .archd > :nth-child(3) { transition-delay: 0.28s; }
+    .archd > :nth-child(4) { transition-delay: 0.42s; }
+    .archd > :nth-child(5) { transition-delay: 0.56s; }
+    .archd .arow .anode:nth-child(2) { transition-delay: 0.68s; }
+    .dash .drow:nth-child(3) { transition-delay: 0.08s; }
+    .dash .drow:nth-child(4) { transition-delay: 0.16s; }
+    .dash .drow:nth-child(5) { transition-delay: 0.24s; }
+    .dash .dmeta { transition-delay: 0.1s; }
+    .dash .dph:nth-child(1) { transition-delay: 0.2s; }
+    .dash .dph:nth-child(2) { transition-delay: 0.3s; }
+    .dash .dph:nth-child(3) { transition-delay: 0.4s; }
+    .dash .dph:nth-child(4) { transition-delay: 0.5s; }
+    .dash .dph:nth-child(5) { transition-delay: 0.6s; }
+    .dash .dart { transition-delay: 0.72s; }
+    .dash .dterm { transition-delay: 0.82s; }
+    .statlist .strow:nth-child(2),
+    .srvmap .srv:nth-child(2) { transition-delay: 0.1s; }
+    .statlist .strow:nth-child(3),
+    .srvmap .srv:nth-child(3) { transition-delay: 0.2s; }
+    .statlist .strow:nth-child(4) { transition-delay: 0.3s; }
+
+    /* ブランチ図: ラインを描画するアニメーション */
+    .branchsvg .ln,
+    .branchsvg .lb {
+      stroke-dasharray: 420;
+      stroke-dashoffset: 420;
+      transition: stroke-dashoffset 1s ease;
+    }
+    .branchsvg .lb { transition-delay: 0.45s; }
+    .branchsvg.in .ln,
+    .branchsvg.in .lb { stroke-dashoffset: 0; }
+    .branchsvg .cd,
+    .branchsvg .cb,
+    .branchsvg .ah,
+    .branchsvg .bl,
+    .branchsvg .bb,
+    .branchsvg .prb,
+    .branchsvg .prt {
+      opacity: 0;
+      transition: opacity 0.5s ease;
+    }
+    .branchsvg .bl { transition-delay: 0.1s; }
+    .branchsvg .cd { transition-delay: 0.35s; }
+    .branchsvg .ah { transition-delay: 0.8s; }
+    .branchsvg .cb,
+    .branchsvg .bb { transition-delay: 0.95s; }
+    .branchsvg .prb,
+    .branchsvg .prt { transition-delay: 1.2s; }
+    .branchsvg.in .cd,
+    .branchsvg.in .cb,
+    .branchsvg.in .ah,
+    .branchsvg.in .bl,
+    .branchsvg.in .bb,
+    .branchsvg.in .prb,
+    .branchsvg.in .prt { opacity: 1; }
+  }
+
+  .dash-ops {
+    position: relative;
+  }
+  .dash-op {
+    display: none;
+  }
+  .dash-op.active {
+    display: block;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .dash.in .dash-op.active {
+      animation: opswap 0.45s ease;
+    }
+    @keyframes opswap {
+      from {
+        opacity: 0;
+        transform: translateY(8px);
+      }
+      to {
+        opacity: 1;
+        transform: none;
+      }
+    }
+  }
+  .drow {
+    cursor: pointer;
+    transition:
+      background 0.3s ease,
+      box-shadow 0.3s ease,
+      color 0.3s ease;
+  }
+  .dph.wait {
+    color: var(--ink);
+  }
+  .dph.wait .mk {
+    color: var(--gold);
+  }
+</style>

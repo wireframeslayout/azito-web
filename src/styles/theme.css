@@ -1,0 +1,98 @@
+/* AZITO ブランドテーマ — ダークネイビー × 赤青シグネチャーグラデーション */
+
+:root {
+  --azito-red: #ff4d6a;
+  --azito-blue: #5b8cff;
+  --azito-violet: #8a5cf6;
+  --azito-grad: linear-gradient(90deg, #ff4d6a, #8a5cf6, #5b8cff);
+  --sl-font: 'Hiragino Sans', 'Hiragino Kaku Gothic ProN', 'Noto Sans JP',
+    'Yu Gothic', system-ui, sans-serif;
+  --sl-font-mono: 'IBM Plex Mono', 'SF Mono', ui-monospace, SFMono-Regular,
+    Menlo, Consolas, monospace;
+}
+
+/* ダーク（既定） */
+:root[data-theme='dark'] {
+  --sl-color-accent-low: #1c2440;
+  --sl-color-accent: #5b8cff;
+  --sl-color-accent-high: #b3c9ff;
+  --sl-color-white: #ecedef;
+  --sl-color-gray-1: #d4d6da;
+  --sl-color-gray-2: #9a9da6;
+  --sl-color-gray-3: #7c7f89;
+  --sl-color-gray-4: #5d6069;
+  --sl-color-gray-5: #2a2c33;
+  --sl-color-gray-6: #1e2026;
+  --sl-color-black: #0b0c0e;
+  --sl-color-bg: #0b0c0e;
+  --sl-color-bg-nav: #0e0f12;
+  --sl-color-bg-sidebar: #0b0c0e;
+  --sl-color-hairline: #1e2026;
+  --sl-color-hairline-light: #1e2026;
+  --sl-color-hairline-shade: #121317;
+}
+
+/* ライト */
+:root[data-theme='light'] {
+  --sl-color-accent-low: #dbe5ff;
+  --sl-color-accent: #3b63d8;
+  --sl-color-accent-high: #1c356f;
+  --sl-color-white: #16181d;
+  --sl-color-gray-1: #2a2d35;
+  --sl-color-gray-2: #4b4f59;
+  --sl-color-gray-3: #6b6f7a;
+  --sl-color-gray-4: #a0a3ac;
+  --sl-color-gray-5: #d9dbe0;
+  --sl-color-gray-6: #ecedf0;
+  --sl-color-black: #ffffff;
+  --sl-color-bg: #ffffff;
+  --sl-color-bg-nav: #fafafc;
+  --sl-color-bg-sidebar: #ffffff;
+  --sl-color-hairline: #e3e4e8;
+  --sl-color-hairline-light: #e3e4e8;
+  --sl-color-hairline-shade: #f2f3f5;
+}
+
+/* シグネチャー: ヘッダー上端の赤→青ライン */
+header.header {
+  border-top: 2px solid transparent;
+  background-image: linear-gradient(var(--sl-color-bg-nav), var(--sl-color-bg-nav)),
+    var(--azito-grad);
+  background-origin: border-box;
+  background-clip: padding-box, border-box;
+}
+
+/* ロゴサイズ */
+.site-title img {
+  height: 1.15rem;
+  width: auto;
+}
+
+/* 見出し・本文の調整 */
+.sl-markdown-content h1,
+.sl-markdown-content h2,
+.sl-markdown-content h3 {
+  letter-spacing: 0.005em;
+  text-wrap: balance;
+}
+
+.sl-markdown-content code:not(pre code) {
+  border: 1px solid var(--sl-color-hairline);
+  border-radius: 4px;
+}
+
+/* サイドバーのグループ見出しを mono ラベル調に */
+#starlight__sidebar .group-label span {
+  font-family: var(--sl-font-mono);
+  font-size: var(--sl-text-xs);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--sl-color-gray-3);
+}
+
+/* 現在ページのアクセント */
+#starlight__sidebar a[aria-current='page'] {
+  background: var(--sl-color-accent-low);
+  color: var(--sl-color-accent-high);
+  box-shadow: inset 2px 0 0 var(--azito-blue);
+}

@@ -1,0 +1,51 @@
+---
+title: AZITO とは
+description: AZITO の概要と、ドキュメントの歩き方。
+---
+
+AZITO は、自律エージェント開発のためのセルフホスト型ワークスペースです。複数のコーディングエージェント（Claude Code / Codex）をローカル・エージェントサーバー上で管理し、ブラウザの1タブから操作・確認・指示のすべてを行えます。タスクは UnitType が定義するフェーズループで自律実行されます。
+
+- **Unit** — タスクの進め方と実行ランタイム（ワーカー種別・モデルなど）を束ねる「オペレーションを実行するチーム」
+- **Sidekick** — フェーズごとの作業内容を定義するタグ付きスキルパッケージ
+- **Operation** — Unit がタスクを遂行する1回の実行ラン
+
+## まず読む
+
+| ページ | 内容 |
+| --- | --- |
+| [インストール](/ja/docs/installation/) | ワンライナーでの導入と初期設定 |
+| [最初のプロジェクト](/ja/docs/first-project/) | プロジェクト作成からタスク実行まで |
+| [スマートフォンから使う](/ja/docs/mobile/) | PWA・プッシュ通知・モバイル最適化ターミナル |
+
+## 仕組みを理解する
+
+| ページ | 内容 |
+| --- | --- |
+| [Unit と Sidekick と Operation](/ja/docs/concepts/unit-sidekick-operation/) | 自律実行を構成する3つの概念 |
+| [タスクと Worktree 実行モデル](/ja/docs/concepts/tasks-and-worktrees/) | ブランチ・worktree・停滞検知・クリーンアップ |
+| [サーバー](/ja/docs/concepts/servers/) | Local / Agent サーバーと Tailscale |
+
+## ガイド
+
+| ページ | 内容 |
+| --- | --- |
+| [プロジェクトの作成と設定](/ja/docs/guides/projects/) | 設定・ファイル閲覧・リポジトリビュー |
+| [タスクの作成と実行](/ja/docs/guides/tasks/) | 作成経路・Unit 実行・差分の確認 |
+| [自律実行を組む](/ja/docs/guides/autonomous-execution/) | Unit を定義して自律ループを走らせる |
+| [GitHub / GitLab 連携](/ja/docs/guides/github-integration/) | イシュー・PR/MR とタスクの連携 |
+| [エージェントのブラウザ操作](/ja/docs/guides/browser/) | Chromium の起動と CDP 経由の操作 |
+| [ファイルストレージ](/ja/docs/guides/storage/) | S3 互換ストレージ（MinIO など）の設定 |
+
+## リファレンス
+
+| ページ | 内容 |
+| --- | --- |
+| [azt-harness](/ja/docs/reference/azt-harness/) | /azt-* スキル・azt-mcp・setup.sh |
+| [環境変数](/ja/docs/reference/environment/) | AZITO_UI_TOKEN ほか設定一覧 |
+| [Mux ランタイム](/ja/docs/reference/tmux/) | セッション基盤（system / managed）の選択と推奨設定 |
+
+## 開発者向け
+
+| ページ | 内容 |
+| --- | --- |
+| [開発者向けセットアップ](/ja/docs/development/) | ソースからの起動・開発とコントリビューション |

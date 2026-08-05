@@ -1,0 +1,46 @@
+{
+  "cookies": [],
+  "origins": [
+    {
+      "origin": "http://localhost:5173",
+      "localStorage": [
+        {
+          "name": "workspace-layout",
+          "value": "{\"root\":{\"type\":\"pane\",\"id\":\"p1\",\"tabIds\":[],\"activeTabId\":null},\"focusedPaneId\":\"p1\"}"
+        },
+        {
+          "name": "azito-notifications",
+          "value": "[]"
+        },
+        {
+          "name": "azito-terminal-theme",
+          "value": "{\"version\":1,\"global\":{\"presetId\":\"aurora\",\"design\":\"shade\",\"name\":\"Azito Aurora\",\"palette\":{\"background\":\"#0d1117\",\"foreground\":\"#e6edf3\",\"cursor\":\"#58a6ff\",\"selectionBackground\":\"rgba(88,166,255,0.3)\",\"black\":\"#484f58\",\"red\":\"#ff7b72\",\"green\":\"#3fb950\",\"yellow\":\"#d29922\",\"blue\":\"#58a6ff\",\"magenta\":\"#ff9ac1\",\"cyan\":\"#39c5cf\",\"white\":\"#b1bac4\",\"brightBlack\":\"#6e7681\",\"brightRed\":\"#ffa198\",\"brightGreen\":\"#56d364\",\"brightYellow\":\"#e3b341\",\"brightBlue\":\"#79c0ff\",\"brightMagenta\":\"#ffb3d1\",\"brightCyan\":\"#56d4dd\",\"brightWhite\":\"#f0f6fc\"},\"background\":{\"scope\":\"terminal\",\"mode\":\"gradient\",\"gradient\":{\"pattern\":\"aurora\",\"colors\":[\"#ff9ac1\",\"#58a6ff\",\"#b48cff\"],\"angle\":135,\"intensity\":0.5},\"imageOpacity\":0.3,\"overlay\":{\"kind\":\"none\",\"intensity\":0.5}},\"uiBorder\":\"#30363d\"},\"customThemes\":{},\"projectOverrides\":{}}"
+        },
+        {
+          "name": "workspace-tabs",
+          "value": "[]"
+        },
+        {
+          "name": "workspace-file-server-17",
+          "value": "local"
+        },
+        {
+          "name": "workspace-active-project",
+          "value": "17"
+        },
+        {
+          "name": "workspace-sidebar-collapsed",
+          "value": "false"
+        },
+        {
+          "name": "workspace-sidebar-width",
+          "value": "320"
+        },
+        {
+          "name": "workspace-tabs-active",
+          "value": ""
+        }
+      ]
+    }
+  ]
+}

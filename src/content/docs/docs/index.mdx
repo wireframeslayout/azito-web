@@ -1,0 +1,52 @@
+---
+title: What is AZITO
+description: Overview of AZITO and how to navigate the documentation.
+---
+
+AZITO is a self-hosted workspace for autonomous agent development. It manages multiple coding agents (Claude Code / Codex) across local and agent servers — operate, review, and direct everything from a single browser tab. Tasks run autonomously through phase loops defined by UnitTypes.
+
+- **Unit** — the "team" that runs operations: phase configuration plus worker runtime (worker type, model)
+- **Sidekick** — a tagged skill package that defines the work for each phase
+- **Operation** — a single execution run of a Unit working on a task
+
+## Start here
+
+| Page | Contents |
+| --- | --- |
+| [Installation](/docs/installation/) | One-liner install and initial setup |
+| [Your first project](/docs/first-project/) | From project creation to running tasks |
+| [Using from your phone](/docs/mobile/) | PWA, push notifications, mobile terminal |
+
+## Understand the concepts
+
+| Page | Contents |
+| --- | --- |
+| [Unit, Sidekick, and Operation](/docs/concepts/unit-sidekick-operation/) | The three concepts behind autonomous execution |
+| [Tasks and the worktree model](/docs/concepts/tasks-and-worktrees/) | Branches, worktrees, stall detection, cleanup |
+| [Servers](/docs/concepts/servers/) | Local / Agent servers and Tailscale |
+
+## Guides
+
+| Page | Contents |
+| --- | --- |
+| [Creating and configuring projects](/docs/guides/projects/) | Settings, file browsing, repository view |
+| [Creating and running tasks](/docs/guides/tasks/) | Creation paths, running with Units, reviewing diffs |
+| [Setting up autonomous execution](/docs/guides/autonomous-execution/) | Define a Unit and run the autonomous loop |
+| [GitHub / GitLab integration](/docs/guides/github-integration/) | Issues, PRs/MRs, and task creation |
+| [Agent browser operations](/docs/guides/browser/) | Launching Chromium and operating via CDP |
+| [File storage](/docs/guides/storage/) | Configuring S3-compatible storage (MinIO etc.) |
+
+## Reference
+
+| Page | Contents |
+| --- | --- |
+| [azt-harness](/docs/reference/azt-harness/) | /azt-* skills, azt-mcp, setup.sh |
+| [azt-* skills in depth](/docs/reference/azt-skills/) | Details of all 12 harness skills |
+| [Environment variables](/docs/reference/environment/) | AZITO_UI_TOKEN and other settings |
+| [Mux runtime](/docs/reference/tmux/) | Session backend (system / managed) and recommended config |
+
+## Development
+
+| Page | Contents |
+| --- | --- |
+| [Developer setup](/docs/development/) | Running from source and contributing |
